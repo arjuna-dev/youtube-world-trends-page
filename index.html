@@ -287,6 +287,33 @@
         padding: 22px;
       }
 
+      .hero-shot {
+        padding: 18px 18px 22px;
+      }
+
+      .hero-shot img {
+        width: 100%;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-shot-copy {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .hero-shot-copy strong {
+        font-size: 22px;
+      }
+
+      .hero-shot-copy p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
       .summary-list {
         display: grid;
         gap: 14px;
@@ -473,6 +500,97 @@
         line-height: 1.7;
       }
 
+      .shot-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .shot-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: var(--surface);
+      }
+
+      .shot-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .shot-body {
+        padding: 22px;
+      }
+
+      .shot-kicker {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--chip);
+        color: #ffb9bc;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .shot-body h3 {
+        margin: 14px 0 0;
+        font-size: 28px;
+      }
+
+      .shot-body p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .shot-stack {
+        display: grid;
+        gap: 18px;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .flow-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+      }
+
+      .flow-card img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .flow-copy {
+        padding: 22px;
+      }
+
+      .flow-copy h3 {
+        margin: 18px 0 0;
+        font-size: 26px;
+      }
+
+      .flow-copy p {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
       .steps {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -588,7 +706,9 @@
 
       @media (max-width: 1080px) {
         .hero-grid,
-        .feature-layout {
+        .feature-layout,
+        .shot-grid,
+        .flow {
           grid-template-columns: 1fr;
         }
 
@@ -716,27 +836,25 @@
               <span></span>
             </div>
             <div class="product-shell">
-              <div class="hero-summary">
+              <div class="hero-shot">
                 <div class="mockup-title">
                   <div>
-                    <h3>Why people keep using it</h3>
-                    <p>The extension solves a simple problem in the place where that problem already happens.</p>
+                    <h3>The selector is the product</h3>
+                    <p>The core interaction is visible immediately: choose a country and see that market’s winners inside YouTube.</p>
                   </div>
-                  <div class="mini-tag">core value</div>
+                  <div class="mini-tag">live UI</div>
                 </div>
-                <div class="summary-list">
-                  <div class="summary-item">
-                    <strong>It lives inside YouTube</strong>
-                    <p>You stay on the home page and explore global trends without opening a separate product.</p>
-                  </div>
-                  <div class="summary-item">
-                    <strong>It keeps the workflow light</strong>
-                    <p>Pick a country, reload, open the video, and keep moving. No dashboard overhead.</p>
-                  </div>
-                  <div class="summary-item">
-                    <strong>It widens your perspective fast</strong>
-                    <p>Regional trends become part of ordinary browsing instead of something you only check occasionally.</p>
-                  </div>
+                <img
+                  src="./img/choose_a_country.png"
+                  alt="YouTube Trends panel showing the country selector set to Mexico inside the YouTube home feed."
+                />
+                <div class="hero-shot-copy">
+                  <strong>Pick a market in one move.</strong>
+                  <p>
+                    The extension does not bury the main action. The country selector
+                    is pinned into the panel so switching regions feels like part of
+                    normal browsing, not a separate workflow.
+                  </p>
                 </div>
               </div>
             </div>
@@ -843,6 +961,51 @@
               </div>
             </div>
           </div>
+
+          <div class="shot-grid">
+            <figure class="shot-card" style="margin:0;">
+              <img
+                src="./img/choose_from_over_100_countries.png"
+                alt="Dropdown menu opened in the YouTube Trends panel showing a long list of supported countries."
+              />
+              <figcaption class="shot-body">
+                <span class="shot-kicker">Coverage</span>
+                <h3>Choose from over 100 countries.</h3>
+                <p>
+                  The open dropdown makes the promise concrete. This is not a short
+                  preset list. It is a broad country menu designed for active
+                  comparison across regions.
+                </p>
+              </figcaption>
+            </figure>
+
+            <div class="shot-stack">
+              <figure class="shot-card" style="margin:0;">
+                <img
+                  src="./img/choose_a_random_country.png"
+                  alt="YouTube Trends panel showing the Random country action button on the right side."
+                />
+                <figcaption class="shot-body">
+                  <span class="shot-kicker">Discovery</span>
+                  <h3>Use random country when you want signal, not habit.</h3>
+                  <p>
+                    The random-country action is useful because it breaks the loop
+                    of checking only familiar markets and surfaces regional spikes you
+                    would not have selected yourself.
+                  </p>
+                </figcaption>
+              </figure>
+
+              <div class="panel">
+                <h3>Why the screenshots matter here</h3>
+                <p>
+                  These are not decorative mockups. They show the three product
+                  levers directly: choose a country, see the full coverage list, or
+                  jump somewhere unexpected in one click.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -859,30 +1022,48 @@
             </p>
           </div>
 
-          <div class="steps">
-            <article class="step">
-              <div class="step-number">01</div>
-              <h3>Open YouTube</h3>
-              <p>
-                The extension hooks into the home feed and places its trends panel
-                directly below the main header area.
-              </p>
+          <div class="flow">
+            <article class="flow-card">
+              <img
+                src="./img/choose_a_country.png"
+                alt="Close-up of the YouTube Trends country selector inside the YouTube home page."
+              />
+              <div class="flow-copy">
+                <div class="step-number">01</div>
+                <h3>Open YouTube</h3>
+                <p>
+                  The extension injects its trends module directly into the home
+                  feed, so the browsing context stays familiar from the first second.
+                </p>
+              </div>
             </article>
-            <article class="step">
-              <div class="step-number">02</div>
-              <h3>Pick a country</h3>
-              <p>
-                Choose a market from the dropdown or use random country to explore a
-                place you were not already watching.
-              </p>
+            <article class="flow-card">
+              <img
+                src="./img/choose_from_over_100_countries.png"
+                alt="Expanded country list inside YouTube Trends showing many available markets."
+              />
+              <div class="flow-copy">
+                <div class="step-number">02</div>
+                <h3>Pick a country</h3>
+                <p>
+                  Open the dropdown, jump to the region you want, and reload the
+                  panel with that market’s trending videos without leaving the page.
+                </p>
+              </div>
             </article>
-            <article class="step">
-              <div class="step-number">03</div>
-              <h3>Open the winners</h3>
-              <p>
-                Scan the six cards, click into the video you want, and keep moving.
-                No extra app, no extra dashboard.
-              </p>
+            <article class="flow-card">
+              <img
+                src="./img/choose_a_random_country.png"
+                alt="Random country action visible in the YouTube Trends panel."
+              />
+              <div class="flow-copy">
+                <div class="step-number">03</div>
+                <h3>Explore beyond your defaults</h3>
+                <p>
+                  Use the random-country control when you want faster discovery and
+                  a less predictable scan of what is winning across regions.
+                </p>
+              </div>
             </article>
           </div>
         </div>
